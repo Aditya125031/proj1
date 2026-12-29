@@ -3,10 +3,13 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from app.database import engine
 from app.workspaces import router as workspaces_router
+from app.tasks import router as tasks_router
+
 
 app=FastAPI(title="TaskFlow")
 app.include_router(auth_router)
 app.include_router(workspaces_router)   # below the auth router
+app.include_router(tasks_router)
 
 @app.get("/health")
 def health():
