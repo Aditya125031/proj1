@@ -10,8 +10,13 @@ export async function api(path, { method = 'GET', body } = {}) {
     },
     body: body && JSON.stringify(body),
   })
+  if (res.status === 401 && token) {
+    localStorage.removeItem('token')
+    window.location.reload()
+  }
   if (res.status === 204) return null
   const data = await res.json()
+  
   if (!res.ok) {
     throw new Error(Array.isArray(data.detail) ? data.detail[0].msg : data.detail)
   }

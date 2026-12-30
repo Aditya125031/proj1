@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AuthPage from './Authpage'
+import Home from './Home'
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem('token'))
@@ -11,10 +12,5 @@ export default function App() {
     setLoggedIn(false)
   }
 
-  return (
-    <div className="p-8">
-      <p>You're logged in.</p>
-      <button className="underline" onClick={logout}>Log out</button>
-    </div>
-  )
+   return <Home onLogout={logout} />
 }
