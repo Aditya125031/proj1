@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import AuthPage from './Authpage'
 import Home from './Home'
+import './App.css'
 
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem('token'))
