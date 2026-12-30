@@ -1,3 +1,4 @@
+import os
 from app.auth import router as auth_router
 from fastapi import FastAPI
 from sqlalchemy import text
