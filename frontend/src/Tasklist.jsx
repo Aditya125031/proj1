@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import Board from './Board'
+import Dashboard from './Dashboard'
 
 const field = 'rounded border border-gray-300 bg-white px-2 py-1 text-sm'
 const empty = { title: '', description: '', priority: 'medium', status: 'todo', due_date: '' }
@@ -68,6 +69,7 @@ export default function TaskList({ project }) {
   return (
     <div className="max-w-3xl space-y-4">
       <h2 className="text-2xl font-semibold">{project ? project.name : 'All tasks'}</h2>
+      {!project && <Dashboard version={version} />}
       <button className="text-sm text-indigo-600"
         onClick={() => setView(view === 'list' ? 'board' : 'list')}>
         Switch to {view === 'list' ? 'board' : 'list'}

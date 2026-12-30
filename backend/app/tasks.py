@@ -79,3 +79,18 @@ def delete_task(task_id: int, user_id: int = Depends(current_user_id)):
             {"tid": task_id, "uid": user_id})
     if result.rowcount == 0:
         raise HTTPException(404, "Task not found")
+
+@router.get("/dashboard")
+def dashboard(today: date, user_id: int = Depends(current_user_id)):
+    with engine.connect() as conn:
+        row = conn.execute(text(f"""
+            SELECT
+                COUNT(*) AS total,
+                COUNT(*) FILTER (WHERE status = 'completed') AS completed,
+                COUNT(*) FILTER (WHERE status <> 'completed') AS pending,
+                COUNT(*) FILTER (WHERE status <> 'completed'
+                                 AND due_date < :today) AS overdue
+            FROM tasks
+            WHERE project_id IN {OWNED}
+        """), {"uid": user_id, "today": today}).mappings().first()
+    return dict(row)
