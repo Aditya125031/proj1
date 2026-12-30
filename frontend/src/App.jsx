@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import AuthPage from './Authpage'
+import AuthPage from './AuthPage'
 import Home from './Home'
 import './App.css'
 
